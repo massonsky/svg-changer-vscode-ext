@@ -1,0 +1,117 @@
+{
+  "name": "svg-changer",
+  "displayName": "SVG Changer",
+  "description": "Автоматический split-view для SVG: код слева, предпросмотр справа",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:svg",
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "svgChanger.preview",
+        "displayName": "SVG Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.svg"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "svgChanger.openPreviewBeside",
+        "title": "SVG Changer: Open Preview Beside"
+      },
+      {
+        "command": "svgChanger.refreshPreview",
+        "title": "SVG Changer: Refresh Preview"
+      },
+      {
+        "command": "svgChanger.toggleAutoPreview",
+        "title": "SVG Changer: Toggle Auto Preview"
+      },
+      {
+        "command": "svgChanger.showLogs",
+        "title": "SVG Changer: Show Logs"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "svgChanger.openPreviewBeside",
+          "when": "resourceExtname == .svg",
+          "group": "navigation@1"
+        },
+        {
+          "command": "svgChanger.refreshPreview",
+          "when": "resourceExtname == .svg",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "svgChanger.openPreviewBeside",
+          "when": "editorLangId == svg",
+          "group": "navigation@1"
+        },
+        {
+          "command": "svgChanger.refreshPreview",
+          "when": "editorLangId == svg",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "svgChanger.openPreviewBeside",
+          "when": "editorLangId == svg",
+          "group": "navigation@1"
+        },
+        {
+          "command": "svgChanger.refreshPreview",
+          "when": "editorLangId == svg",
+          "group": "navigation@2"
+        },
+        {
+          "command": "svgChanger.toggleAutoPreview",
+          "when": "editorLangId == svg",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "svgChanger.openPreviewBeside"
+        },
+        {
+          "command": "svgChanger.refreshPreview"
+        },
+        {
+          "command": "svgChanger.toggleAutoPreview"
+        },
+        {
+          "command": "svgChanger.showLogs"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.5.4"
+  }
+}
